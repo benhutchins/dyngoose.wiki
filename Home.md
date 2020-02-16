@@ -1,1 +1,1 @@
-Welcome to the dyngoose wiki!
+Welcome to the Dyngoose wiki!
