@@ -6,7 +6,7 @@ Here is a simple "Getting Started" tutorial:
 
 ```npm install --save dyngoose```
 
-For best practice, I recommend putting all your table definitions into a single directory and give each table a common file prefix. Popular folder names are `tables` and `models`. Common file suffixes are `.table.ts` and `.table.js`. This helps if you want to use some of the [deployment utilities](https://github.com/benhutchins/dyngoose/wiki/Deployment) Dyngoose comes with.
+For best practice, I recommend putting all your table definitions into a single directory and give each table a common file prefix. Popular folder names are `tables` and `models`. Common file suffixes are `.table.ts` and `.model.ts`. This helps if you want to use some of the [deployment utilities](https://github.com/benhutchins/dyngoose/wiki/Deployment) Dyngoose comes with.
 
 ```mkdir -p src/tables```
 
