@@ -1,22 +1,30 @@
 ## Attributes
 
+Dyngoose supports several useful types of attributes right out of the box. Below you can see the complete list as a table. Below that you can read about the options available for each type of attribute.
+
+Dyngoose provides a few attribute types that are not standard DynamoDB attribute types. The [Date](#dyngooseattributedate) and the [Any](#dyngooseattributeany) types are quite useful.
+
+You can also [define custom types](#custom-attribute-types).
+
 | Dyngoose Attribute | DynamoDB type | JavaScript type | Description |
 |-|-|-|-|
-| `Dyngoose.Attribute.String` | `S` | `string` | Stores string values |
-| `Dyngoose.Attribute.Number` | `N` | `number` | Stores number values |
-| `Dyngoose.Attribute.Boolean` | `BOOL` | `boolean` | Stores boolean values |
-| `Dyngoose.Attribute.Binary` | `B` | `Buffer` | Stores binary values |
-| `Dyngoose.Attribute.StringSet` | `SS` | `string[]` | Stores an array of string values |
-| `Dyngoose.Attribute.NumberSet` | `NS` | `number[]` | Stores an array of number values |
-| `Dyngoose.Attribute.BinarySet` | `BS` | `Buffer[]` | Stores an array of binary values |
-| `Dyngoose.Attribute.List` | `L` | `undefined` | Not implemented. |
-| `Dyngoose.Attribute.Map` | `M` | `Object` | Stores an object as a DynamoDB Map, allowing for querying and filtering of values within the map. |
-| `Dyngoose.Attribute.Any` | `S` | `Object` | Stores an object as a JSON-encoded string in DynamoDB, does not allow querying or filtering of child attributes. |
-| `Dyngoose.Attribute.Date` | `S` or `N` | `Date` | Stores a Date value. By default stores values in a ISO 8601 formatted string. You can use options to store values as Unix timestamps. |
+| [`@Dyngoose.Attribute.String`](#dyngooseattributestring) | `S` | `string` | Stores string values. |
+| `@Dyngoose.Attribute.Number` | `N` | `number` | Stores number values. |
+| `@Dyngoose.Attribute.Boolean` | `BOOL` | `boolean` | Stores boolean values. |
+| `@Dyngoose.Attribute.Binary` | `B` | `Buffer` | Stores binary values. |
+| `@Dyngoose.Attribute.StringSet` | `SS` | `string[]` | Stores an array of string values. |
+| `@Dyngoose.Attribute.NumberSet` | `NS` | `number[]` | Stores an array of number values. |
+| `@Dyngoose.Attribute.BinarySet` | `BS` | `Buffer[]` | Stores an array of binary values. |
+| `@Dyngoose.Attribute.List` | `L` | `undefined` | Not implemented. |
+| `@Dyngoose.Attribute.Map` | `M` | `Object` | Stores an object as a DynamoDB Map, allowing for querying and filtering of values within the map. |
+| [`@Dyngoose.Attribute.Any`](dyngooseattributeany) | `S` | `Object` | Stores an object as a JSON-encoded string in DynamoDB, does not allow querying or filtering of child attributes. |
+| [`@Dyngoose.Attribute.Date`](dyngooseattributedate) | `S` or `N` | `Date` | Stores a Date value. By default stores values in a ISO 8601 formatted string. You can use options to store values as Unix timestamps. |
 
 ### Dyngoose Attribute Types
 
 #### Dyngoose.Attribute.String
+
+> [string.metadata.ts](https://github.com/benhutchins/dyngoose/blob/master/src/metadata/attribute-types/string.metadata.ts)
 
 The `String` attribute supports additional settings:
 
@@ -34,6 +42,19 @@ The `String` attribute supports additional settings:
 ```
 
 These options are also available on the `Dyngoose.Attribute.StringSet` type.
+
+#### Dyngoose.Attribute.Any
+
+The `Any` attribute is very useful. It stores any JavaScript as a stringified JSON value, encoded using the Node.js built-in `JSON.stringify` method. Using `Any` is very different from a [`Map`](#dyngooseattributemap), because [`Map`](#dyngooseattributemap) attributes are strict about the child attributes you define. `Any` allows you to easily store arbitrary values, which can be very useful for things like metadata, options, preferences, event or log data; to name a few examples.
+
+```typescript
+  @Dyngoose.Attribute.Any()
+  public options: IOptions
+```
+
+It's very useful to define your property as an interface, this will help ensure you stick to standard value formats. You don't have to though, you can use the `any` property.
+
+Since `Any` values are JSON-encoded strings, you generally cannot perform any useful querying or filtering on these attributes. If you want to query, use a [`Map`](#dyngooseattributemap) instead.
 
 #### Dyngoose.Attribute.Date
 
