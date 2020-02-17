@@ -64,7 +64,7 @@ Now, let's look at what is happening.
 })
 ```
 
-`@Dyngoose.$Table` is the table decorator. Here you pass your configuration for the table you are defining. You can read about all the options for a table on the [Table documentation page](https://github.com/benhutchins/dyngoose/wiki/Table). Here, I am setting the table's name to `User`, specifying that I want the table to be created with default auto-scaling throughput, that I want to have the table records [encrypted at rest](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EncryptionAtRest.html), and that I want to enable a a [DynamoDB Stream](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html).
+`@Dyngoose.$Table` is the table decorator. Here you pass your configuration for the table you are defining. You can read about all the options for a table on the [Table documentation page](https://github.com/benhutchins/dyngoose/wiki/Table). Here, I am setting the table's name to `User`, specifying that I want the table to be created with default auto-scaling throughput, that I want to have the table records [encrypted at rest](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EncryptionAtRest.html), and that I want to enable a [DynamoDB Stream](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html).
 
 Let's continue on!
 
