@@ -1,5 +1,3 @@
-## Bypass DynamoDB Limitations
-
 Dyngoose bypasses some limits that are enforced by DynamoDB and the AWS-SDK.
 
 
