@@ -75,7 +75,7 @@ The available conditions for `Dyngoose.Filters` are:
 | `includes` | `{ numbers: ['includes', [1, 2, 3]] }` | Looks within a [Set Attribute](https://github.com/benhutchins/dyngoose/wiki/Attributes#set-attributes) for any of the specified values. Values must match exactly. |
 | `excludes` | `{ skills: ['excludes', ['magic', 'sorcery']] }` | Looks within a [Set Attribute](https://github.com/benhutchins/dyngoose/wiki/Attributes#set-attributes) to verify no value matches the specified values. Values must match exactly. |
 | `contains` | `{ email: ['contains', '@example.com'] }` | Looks at a value to see if it contains the given substring. This can be performed on a [Set Attribute](https://github.com/benhutchins/dyngoose/wiki/Attributes#set-attributes) to look for partial matches instead of exact matches. |
-| `not contains` `['not contains', '@example.com']` | Similar to `contains`, except the exact opposite. Values must not contain the given substring. |
+| `not contains` | `['not contains', '@example.com']` | Similar to `contains`, except the exact opposite. Values must not contain the given substring. |
 [ `null` | `{ someProperty: ['null']` | Attribute value must exist and the value must be null. |
 | `not null` | `{ someProperty: ['not null'] }` | Attribute value value must exist and have any value other than null. |
 | `exists` | `{ someProperty: ['exists'] }` | Attribute must exist, value can be anything, including `NULL`. |
