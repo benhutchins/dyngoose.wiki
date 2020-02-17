@@ -1,8 +1,10 @@
 Most of the time, you only need to call `record.save()`, however, sometimes you need to do a bit more.
 
-## `.save()`
+## `.save([conditions])`
 
 The most common way to save is just to call `record.save()`. Dyngoose will automatically perform an `UpdateItem` operation if it is possible, to only update the attributes you have changed; but if it is a new record it'll perform a `PutItem` operation.
+
+You can optionally pass conditions, which will perform a [Condition Write](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html#WorkingWithItems.ConditionalUpdate). Conditions use the same syntax as [query filter conditions](https://github.com/benhutchins/dyngoose/wiki/Querying#filter-conditions). Specifying conditions can help avoid race conditions in situations where multiple processes may be updating the same record.
 
 ## `Dyngoose.DocumentClient.batchPut`
 
