@@ -1,5 +1,3 @@
-## Attributes
-
 Dyngoose supports several useful types of attributes right out of the box. Below you can see the complete list as a table. Below that you can read about the options available for each type of attribute.
 
 Dyngoose provides a few attribute types that are not standard DynamoDB attribute types. The [Date](#dyngooseattributedate) and the [Any](#dyngooseattributeany) types are quite useful.
