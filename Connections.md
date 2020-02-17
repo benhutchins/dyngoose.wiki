@@ -1,4 +1,3 @@
-## Connections
 Dyngoose supports connecting to your DynamoDB tables through plain DynamoDB connections through HTTP and through DynamoDB Accelerator (DAX). Dyngoose allows each table to have a separate connection.
 
 ## DynamoDB through HTTP (default)
