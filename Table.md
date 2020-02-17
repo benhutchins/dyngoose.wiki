@@ -12,6 +12,18 @@ Each table must extend the `Dyngoose.Table` class.
 
 Lots of documentation exists in code in [`src/table.ts`](https://github.com/benhutchins/dyngoose/blob/master/src/table.ts).
 
+#### Custom methods
+
+You can define custom methods on your `Table` classes, or even create a base class for your project.
+
+```typescript
+class BaseTable extends Dyngoose.Table {
+  async afterSave() {
+    analytics.notify(…)
+  }
+}
+```
+
 #### Hooks
 
 There are several methods available as hooks if you desire to add additional validation and logic to your table.
@@ -24,4 +36,4 @@ Some useful hooks are:
 | `afterSave` | Called after a record is saved, you could use this to perform logging or analytics. Also consider using a [DynamoDB Stream](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html). |
 | `beforeDelete` | Called before a record is deleted, you can perform validation and prevent accidental deletion. |
 | `afterSave` | Called after a record is deleted, you could use this to perform logging or analytics. |
-
+| `getBlacklist` | Called to get a list of attributes you do not want to allow to be updated through the `.fromJSON` method. By default the HASH key is not allowed to be updated through the `.fromJSON` method. |
