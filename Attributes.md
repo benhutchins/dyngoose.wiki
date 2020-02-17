@@ -24,6 +24,10 @@ Dyngoose also allows all the official attribute types to be defined simply as `D
 
 The standard format is recommended for constituency, as providing an interface to the `Map` type or using custom types will be very different styles.
 
+#### Set Attribute
+
+There are several types of Set attributes, `StringSet`, `NumberSet`, and `BinarySet`. These allow you to store arrays in an optimized format within DynamoDB, allowing you to person `includes` and `excludes` [query conditions](https://github.com/benhutchins/dyngoose/wiki/Querying#query-conditions).
+
 ### Dyngoose Attribute Types
 
 #### Dyngoose.Attribute.String
