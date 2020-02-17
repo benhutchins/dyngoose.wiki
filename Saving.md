@@ -2,7 +2,7 @@ Most of the time, you only need to call `record.save()`, however, sometimes you 
 
 ## `.save()`
 
-The most common way to save is just to call `record.save()`. Dyngoose will automatically perform an `UpdateItem` if it is possible, to only update the attributes you have changed; but if it is a new record it'll perform a `PutItem`.
+The most common way to save is just to call `record.save()`. Dyngoose will automatically perform an `UpdateItem` operation if it is possible, to only update the attributes you have changed; but if it is a new record it'll perform a `PutItem` operation.
 
 ## `Dyngoose.DocumentClient.batchPut`
 
