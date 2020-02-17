@@ -166,7 +166,7 @@ Alternatively, you can use the `emailIndex` property to be more strict about you
 const users = await User.emailIndex.query({ email: 'john@example.com' })
 ```
 
-In Dyngoose, all query and scan operations support providing your filters and conditions and will be strongly typed. This operations is nearly identical to using the `.search` method except that it always use the `emailIndex`.
+In Dyngoose, all query and scan operations support providing filters and conditions and will be strongly typed. This operation is nearly identical to using the `.search` method except that it always use the `emailIndex` GSI.
 
 Using the .`search` method, if you want to perform a search that does not have an available index, Dyngoose will automatically perform a table scan for you.
 
