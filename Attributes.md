@@ -18,6 +18,12 @@ You can also [define custom types](#custom-attribute-types).
 | [`@Dyngoose.Attribute.Any`](dyngooseattributeany) | `S` | `Object` | Stores an object as a JSON-encoded string in DynamoDB, does not allow querying or filtering of child attributes. |
 | [`@Dyngoose.Attribute.Date`](dyngooseattributedate) | `S` or `N` | `Date` | Stores a Date value. By default stores values in a ISO 8601 formatted string. You can use options to store values as Unix timestamps. |
 
+#### Alternative decorator style
+
+Dyngoose also allows all the official attribute types to be defined simply as `Dyngoose.Attribute('String')` if you prefer. You can pass your options as a second argument.
+
+The standard format is recommended for constituency, as providing an interface to the `Map` type or using custom types will be very different styles.
+
 ### Dyngoose Attribute Types
 
 #### Dyngoose.Attribute.String
