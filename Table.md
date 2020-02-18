@@ -12,6 +12,38 @@ Each table must extend the `Dyngoose.Table` class.
 
 Lots of documentation exists in code in [`src/table.ts`](https://github.com/benhutchins/dyngoose/blob/master/src/table.ts).
 
+### Example
+
+```typescript
+@Dyngoose.$Table({
+})
+class Product extends Dyngoose.Table {
+  @Dyngoose.$PrimaryKey('id')
+  public static readonly primaryKey: Dyngoose.Query.PrimaryKey<Product, string>
+
+  @Dyngoose.$GlobalSecondaryIndex({ hashKey: 'urlSafeName', name: 'UrlSafeIndex', projection: 'INCLUDE', nonKeyAttributes: ['id', 'name'] })
+  public static slugIndex: Dyngoose.Query.GlobalSecondaryIndex<Product>
+
+  @Dyngoose.Attribute.Number()
+  public id: string
+
+  @Dyngoose.Attribute.String()
+  public name: string
+
+  @Dyngoose.Attribute.String()
+  urlSafeName: string
+
+  @Dyngoose.Attribute.Number({ name: 'inventory_count' })
+  inventoryCount: number
+
+  @Dyngoose.Attribute.Date({ nowOnCreate true })
+  createdAt: Date
+
+  @Dyngoose.Attribute.Date({ nowOnUpdate: true })
+  updatedAt: Date
+}
+```
+
 #### Custom methods
 
 You can define custom methods on your `Table` classes, or even create a base class for your project.
