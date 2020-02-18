@@ -1,8 +1,17 @@
 The easiest way to setup local development when working with Dyngoose, or DynamoDB in any capacity, is usually to use their official Docker image; however, Dyngoose supports [local-dynamo](https://www.npmjs.com/package/local-dynamo) just as easily.
 
-You can change the endpoint of DynamoDB by setting the environment variable or setting new connection, So you can install [local-dynamo](https://www.npmjs.com/package/local-dynamo) locally at setup endpoint to local. refer package.json for the detailed how-to
+Below are the various ways you can run a DynamoDB service locally when developing your application. Once you have a DynamoDB service running, to configure DynamoDB you can do one of the following:
 
-## Amazon official Docker image
+```javascript
+# put this at the start of your script
+process.env.DYNAMO_ENDPOINT = 'http://localhost:8000'
+```
+
+Or you can configure the environmental variable outside of Node.js, a great place to set this up could be your `package.json` file or within an the `environment` configuration in your `serverless.yml` file if you are using [serverless](https://www.serverless.com).
+
+You can also configure the connection within Node.js directly, see [Connections](https://github.com/benhutchins/dyngoose/wiki/Connections).
+
+## Official Amazon DynamoDB Docker image
 
 [Docker](https://www.docker.com/) is a great tool for running services during develop, and is the recommend way you run a DynamoDB service locally.
 
@@ -37,9 +46,23 @@ networks:
   development:
 ```
 
-## dynamo-local
+## local-dynamo
 
-## Amazon official DynamoDB local Java
+[local-dynamo](https://www.npmjs.com/package/local-dynamo) is a third-party utility to create a local HTTP endpoint that emulates DynamoDB's implementation, it's extremely easy to use and quite popular as a development tool for DynamoDB developers.
+
+Please read more on [Medium/local-dynamo](https://github.com/Medium/local-dynamo).
+
+Here is the general way to use:
+
+```bash
+# install local-dynamo
+npm install --save-dev local-dynamo
+
+# launch the service, this can also easily be added to your package.json
+npx local-dynamo --port 8000
+```
+
+## Official Amazon DynamoDB Java applet
 
 Amazon provides an official DynamoDB development utility, which the Docker images internally uses as well. It’s a Java application and can be setup easily. Please see Amazon’s guide:
 
