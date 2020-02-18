@@ -15,7 +15,7 @@ For best practice, I recommend putting all your table definitions into a single 
 Let's get started with a simple table, just create a file called `tables/User.table.ts`. Dyngoose tries to provide everything commonly needed directly on the Dyngoose main export, simply import it into your new table file:
 
 ```typescript
-import * as Dyngoose from 'dyngoose'
+import { Dyngoose } from 'dyngoose'
 ```
 
 Now let's start building out your table structure!
@@ -25,7 +25,7 @@ Dyngoose relies on [TypeScript decorators](https://www.typescriptlang.org/docs/h
 Let's see a sample table defined, then I'll walk through the code line-by-line.
 
 ```typescript
-import * as Dyngoose from 'dyngoose'
+import { Dyngoose } from 'dyngoose'
 import * as uuid from 'uuid/v4'
 
 @Dyngoose.$Table({
