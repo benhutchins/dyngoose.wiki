@@ -31,16 +31,16 @@ class Product extends Dyngoose.Table {
   public name: string
 
   @Dyngoose.Attribute.String()
-  urlSafeName: string
+  public urlSafeName: string
 
   @Dyngoose.Attribute.Number({ name: 'inventory_count' })
-  inventoryCount: number
+  public inventoryCount: number
 
   @Dyngoose.Attribute.Date({ nowOnCreate true })
-  createdAt: Date
+  public createdAt: Date
 
   @Dyngoose.Attribute.Date({ nowOnUpdate: true })
-  updatedAt: Date
+  public updatedAt: Date
 }
 ```
 
