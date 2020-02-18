@@ -36,7 +36,7 @@ class Product extends Dyngoose.Table {
   @Dyngoose.Attribute.Number({ name: 'inventory_count' })
   public inventoryCount: number
 
-  @Dyngoose.Attribute.Date({ nowOnCreate true })
+  @Dyngoose.Attribute.Date({ nowOnCreate: true })
   public createdAt: Date
 
   @Dyngoose.Attribute.Date({ nowOnUpdate: true })
