@@ -3,7 +3,7 @@ The easiest way to setup local development when working with Dyngoose, or Dynamo
 Below are the various ways you can run a DynamoDB service locally when developing your application. Once you have a DynamoDB service running, to configure DynamoDB you can do one of the following:
 
 ```javascript
-# put this at the start of your script
+// put this at the start of your script
 process.env.DYNAMO_ENDPOINT = 'http://localhost:8000'
 ```
 
