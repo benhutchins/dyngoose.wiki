@@ -108,6 +108,8 @@ Lastly, we've defined a [GlobalSecondaryIndex](https://docs.aws.amazon.com/amazo
 
 The `emailIndex` property we've defined will become an instance of the `Dyngoose.Query.GlobalSecondaryIndex` class. Another powerful querying helper, it will let you perform queries and scans on this index.
 
+You can read more on the [Indexes documentation](https://github.com/benhutchins/dyngoose/wiki/Indexes).
+
 ## Creating records
 
 Now that we've created a table, let's start creating records.
