@@ -10,7 +10,7 @@ See [src/metadata/table.ts](https://github.com/benhutchins/dyngoose/blob/master/
 |-|-|-|
 | `name` | Define a table name. | Defaults to the class name of your table. |
 | `throughput` | Define the throughput for your table. | Defaults to AWS default, which is auto-scaling enabled with a minimum of 5 read and 5 writes. When not using CloudFormation, auto-scaling configuration is not created. |
-| `encrypted` | Enabled encryption-at-rest for the table. | `false` |
+| `encrypted` | Enabled [encryption-at-rest](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EncryptionAtRest.html) for the table. | `false` |
 | `stream` | Enables a DynamoDB stream for the table. | `false` |
 | `connection` | Specify a DynamoDB connection other than the default. | Uses the default connection. See [Connections](https://github.com/benhutchins/dyngoose/wiki/Connections) |
 
