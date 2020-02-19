@@ -66,17 +66,22 @@ Since `Any` values are JSON-encoded strings, you generally cannot perform any us
 
 #### Dyngoose.Attribute.Date
 
+By default, the `Date` attributes stores values in an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format, with all times forced into the UTC timezone to allow for proper filtering by dates.
+
 The `Date` attribute supports additional settings:
 
 ```
 @Dyngoose.Attribute.Date({
   // store value as a Unix timestamp number value
-  timestamp: true,
+  unixTmestamp: true,
+
+  // store value as a Millisecond Timestamp number value
+  millisecondTimestamp: true,
 
   // store only the date, not the time, in a YYYY-MM-DD format
   dateOnly: true,
 
-  // manually specify a desired format for the value, compatible with moment date format support
+  // manually specify a desired format for the value, uses `moment.format` internally
   format: …,
 
   // sets the expiration time for this record, see https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html
