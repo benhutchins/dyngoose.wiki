@@ -7,7 +7,7 @@ You can also [define custom types](#custom-attribute-types).
 | Dyngoose Attribute | DynamoDB type | JavaScript type | Description |
 |-|-|-|-|
 | [`@Dyngoose.Attribute.String`](#dyngooseattributestring) | `S` | `string` | Stores string values. |
-| `@Dyngoose.Attribute.Number` | `N` | `number` | Stores number values. |
+| `@Dyngoose.Attribute.Number` | `N` | `number` or `BigInt` | Stores number values. |
 | `@Dyngoose.Attribute.Boolean` | `BOOL` | `boolean` | Stores boolean values. |
 | `@Dyngoose.Attribute.Binary` | `B` | `Buffer` | Stores binary values. |
 | `@Dyngoose.Attribute.StringSet` | `SS` | `string[]` | Stores an array of string values. |
