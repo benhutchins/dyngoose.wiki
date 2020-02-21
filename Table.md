@@ -53,14 +53,34 @@ class Product extends Dyngoose.Table {
 }
 ```
 
+#### Getter and Setter properties
+
+Dyngoose uses getters and setters (aka accessor methods and mutator methods respectively) for all properties that uses an attribute decorator (`@Dyngoose.Attribute()`). This means you cannot redefine a getter and setter for your attributes, you could try something like:
+
+```typescript
+class Person extends Dyngoose.Table {
+  @Dyngoose.Attribute.Number({ name: 'height' })
+  private __height: string
+
+  get height(): string {
+    return this.__height
+  }
+
+  set height(height: string) {
+    // standardize height…
+    this.__height = height
+  }
+}
+```
+
 #### Custom methods
 
-You can define custom methods on your `Table` classes, or even create a base class for your project.
+You can define custom methods on your `Table` classes, or even create a base class for your tables.
 
 ```typescript
 class BaseTable extends Dyngoose.Table {
   async afterSave() {
-    analytics.notify(…)
+    EventLogger(…)
   }
 }
 ```
