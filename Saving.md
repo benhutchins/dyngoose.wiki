@@ -32,11 +32,17 @@ The `Table.fromKey` lets you create an instance of a `Table` without loading the
 @Dyngoose.$Table()
 class User extends Dyngoose.Table {
   primaryKey: Dyngoose.Query.PrimaryKey<User>
-  @Dyngoose.Attribute.String()
+
+  @Dyngoose.Attribute.Number()
   id: number
+
+  @Dyngoose.Attribute.String()
+  name: string
 }
 
-User.fromKey({ id: 1
+const user = User.fromKey({ id: 1 })
+user.name = 'test'
+await user.save()
 ```
 
 ### Dyngoose.Query.PrimaryKey.update
