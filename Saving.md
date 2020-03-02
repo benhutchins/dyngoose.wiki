@@ -20,9 +20,28 @@ await User.documentClient.batchPut([
 ])
 ```
 
-## `Dyngoose.Query.PrimaryKey.update`
+## Updating an item without loading it
 
-The `.primaryKey.update` method allows you to perform an `UpdateItem` on a record without loading the record. This can be useful for a lot of operations, but especially when dealing with large amounts of data manipulation.
+If you want to perform an `UpdateItem` operation without having to load the existing record first (extremely useful when operating large or batch operations).
+
+### Table.fromKey
+
+The `Table.fromKey` lets you create an instance of a `Table` without loading the record. For example:
+
+```typescript
+@Dyngoose.$Table()
+class User extends Dyngoose.Table {
+  primaryKey: Dyngoose.Query.PrimaryKey<User>
+  @Dyngoose.Attribute.String()
+  id: number
+}
+
+User.fromKey({ id: 1
+```
+
+### Dyngoose.Query.PrimaryKey.update
+
+The `.primaryKey.update` method also works, although it internally uses the `Table.fromKey()` method and then calls a `record.fromJSON(…)` passing in your `changes`. The `changes` object is strongly typed.
 
 ```
 await User.primaryKey.update({
