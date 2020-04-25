@@ -9,7 +9,7 @@ You can also use a custom connection to enable AWS X-Ray support for specific ta
 ```typescript
 @Dyngoose.Table({
   // …
-  connection: new Dyngoose.DynamoDBConnection({({
+  connection: new Dyngoose.Connection.DynamoDBConnection({({
     endpoint: …,
     enableAWSXray: true,
   })
@@ -28,7 +28,7 @@ AWS X-Ray is a serverless distributed tracing service. In order to log DynamoDB 
 ```typescript
 @Dyngoose.Table({
   // …
-  connection: new Dyngoose.DAXConnection({
+  connection: new Dyngoose.Connection.DAXConnection({
     endpoints: ['dax-domain:8892']
   })
 })
