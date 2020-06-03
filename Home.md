@@ -44,10 +44,10 @@ class User extends Dyngoose.Table {
   public email: string
 
   @Dyngoose.$PrimaryKey('id')
-  static readonly primaryKey: Dyngoose.Query.PrimaryKey<Card, string>
+  static readonly primaryKey: Dyngoose.Query.PrimaryKey<User, string>
 
   @Dyngoose.$GlobalSecondaryIndex({ hashKey: 'email' })
-  static readonly emailIndex: Dyngoose.Query.GlobalSecondaryIndex<Card>
+  static readonly emailIndex: Dyngoose.Query.GlobalSecondaryIndex<User>
 }
 ```
 
@@ -92,7 +92,7 @@ Let's see what comes next
 
 ```
   @Dyngoose.$PrimaryKey('id')
-  static readonly primaryKey: Dyngoose.Query.PrimaryKey<Card, string>
+  static readonly primaryKey: Dyngoose.Query.PrimaryKey<User, string>
 ```
 
 Here we are defining the table's [Primary Key](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html#HowItWorks.CoreComponents.PrimaryKey). In this example we are only defining the `HASH` key, DynamoDB also calls this the "Partition key". If you were to provide a second property name to the `@Dyngoose.$PrimaryKey` decorator, that would be defined as the table's range key.
@@ -101,7 +101,7 @@ On the next line, we're creating a static `primaryKey` property on the `User` ta
 
 ```typescript
   @Dyngoose.$GlobalSecondaryIndex({ hashKey: 'email' })
-  static readonly emailIndex: Dyngoose.Query.GlobalSecondaryIndex<Card>
+  static readonly emailIndex: Dyngoose.Query.GlobalSecondaryIndex<User>
 ```
 
 Lastly, we've defined a [GlobalSecondaryIndex](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html), often referred to as a GSI. This allows you to query the table by a hash and an optional range. In this example, we've created a GSI with only a hash key set to the `email` attribute.
